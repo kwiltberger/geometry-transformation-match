@@ -2,93 +2,483 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Transformation Match Lab</title>
+<title>Transformation Graph Lab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
-body{font-family:Arial,sans-serif;background:#f0f7fb;color:#1f2933;margin:0;padding:20px}
-.container{max-width:1100px;margin:auto}
-.hero{background:#0f2d44;color:white;padding:24px;border-radius:12px}
-.card,.zone{background:white;border:2px solid #d6e6ef;border-radius:10px;padding:14px;margin:10px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
-.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:20px}
-.zone{min-height:170px;border:3px dashed #9bb6c7}
-.zone h3{color:#0f2d44;margin-top:0}
-.draggable{cursor:grab}
-.correct{border-color:#3ca65c;background:#eefaf1}
-.incorrect{border-color:#c0392b;background:#fdecea}
-button{background:#0f2d44;color:white;border:none;padding:12px 18px;border-radius:8px;cursor:pointer;margin:8px 4px}
-.feedback{font-weight:bold;margin-top:15px}
+    body {
+        font-family: Arial, sans-serif;
+        background: #f0f7fb;
+        color: #1f2933;
+        margin: 0;
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+
+    .hero {
+        background: #0f2d44;
+        color: white;
+        padding: 24px;
+        border-radius: 12px;
+        margin-bottom: 18px;
+    }
+
+    .card {
+        background: white;
+        border-left: 6px solid #2f80a8;
+        padding: 18px;
+        border-radius: 10px;
+        margin-bottom: 18px;
+    }
+
+    .challenge {
+        background: #fff8e6;
+        border-left: 6px solid #f2b705;
+    }
+
+    .success {
+        background: #eefaf1;
+        border-left: 6px solid #3ca65c;
+    }
+
+    .grid-wrap {
+        background: white;
+        border: 1px solid #d6e6ef;
+        border-radius: 10px;
+        padding: 12px;
+        overflow-x: auto;
+        text-align: center;
+    }
+
+    svg {
+        max-width: 100%;
+        height: auto;
+        touch-action: none;
+    }
+
+    .point {
+        cursor: grab;
+    }
+
+    .point:active {
+        cursor: grabbing;
+    }
+
+    button {
+        background: #0f2d44;
+        color: white;
+        border: none;
+        padding: 12px 18px;
+        border-radius: 8px;
+        cursor: pointer;
+        margin: 8px 4px 8px 0;
+        font-size: 15px;
+    }
+
+    button:hover {
+        background: #163d5c;
+    }
+
+    .feedback {
+        font-weight: bold;
+        margin-top: 12px;
+        padding: 12px;
+        border-radius: 8px;
+    }
+
+    .correct {
+        background: #eefaf1;
+        color: #1f6b35;
+    }
+
+    .incorrect {
+        background: #fdecea;
+        color: #8a1f11;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 12px;
+    }
+
+    th {
+        background: #0f2d44;
+        color: white;
+    }
+
+    th, td {
+        padding: 10px;
+        border: 1px solid #d6e6ef;
+        text-align: center;
+    }
+
+    .small {
+        color: #5b6b7a;
+        font-size: 14px;
+    }
 </style>
 </head>
 <body>
 <div class="container">
-<div class="hero">
-<h1>Transformation Match Lab</h1>
-<p>Drag each card to the correct transformation category.</p>
-</div>
 
-<h2>Cards</h2>
-<div class="cards" id="cards">
-<div class="card draggable" draggable="true" data-answer="translation">A triangle slides 4 units right and 2 units up.</div>
-<div class="card draggable" draggable="true" data-answer="translation">Point A(2, 3) moves to A′(5, 1).</div>
-<div class="card draggable" draggable="true" data-answer="reflection">A figure flips over the y-axis.</div>
-<div class="card draggable" draggable="true" data-answer="reflection">Rule: (x, y) → (-x, y)</div>
-<div class="card draggable" draggable="true" data-answer="rotation">Point A(2, 5) moves to A′(-5, 2).</div>
-<div class="card draggable" draggable="true" data-answer="rotation">Rule: (x, y) → (-x, -y)</div>
-<div class="card draggable" draggable="true" data-answer="symmetry">A square maps onto itself after a 90° rotation.</div>
-<div class="card draggable" draggable="true" data-answer="symmetry">A rectangle maps onto itself when reflected across its vertical center line.</div>
-</div>
+    <div class="hero">
+        <h1 style="margin: 0;">Transformation Graph Lab</h1>
+        <p style="margin: 8px 0 0;">Drag the image points to perform each transformation on the coordinate plane.</p>
+    </div>
 
-<h2>Drop Zones</h2>
-<div class="zones">
-<div class="zone" data-zone="translation"><h3>Translation</h3></div>
-<div class="zone" data-zone="reflection"><h3>Reflection</h3></div>
-<div class="zone" data-zone="rotation"><h3>Rotation</h3></div>
-<div class="zone" data-zone="symmetry"><h3>Symmetry</h3></div>
-</div>
+    <div class="card">
+        <h2 style="margin-top: 0; color: #0f2d44;">Directions</h2>
+        <p>Each challenge shows a triangle on the coordinate grid. Drag the blue image points to where the transformed triangle should land.</p>
+        <p>When you are finished, click <strong>Check My Transformation</strong>.</p>
+        <p class="small">Tip: The black triangle is the original figure. The blue points are the image points you move.</p>
+    </div>
 
-<button onclick="checkAnswers()">Check Answers</button>
-<button onclick="location.reload()">Reset</button>
-<div class="feedback" id="feedback"></div>
+    <div class="card challenge">
+        <h2 id="challengeTitle" style="margin-top: 0; color: #0f2d44;">Challenge 1</h2>
+        <p id="challengeText"></p>
+    </div>
+
+    <div class="grid-wrap">
+        <svg id="graph" width="700" height="700" viewBox="0 0 700 700" aria-label="Interactive coordinate grid"></svg>
+    </div>
+
+    <div class="card">
+        <button onclick="checkAnswer()">Check My Transformation</button>
+        <button onclick="resetChallenge()">Reset Challenge</button>
+        <button onclick="nextChallenge()">Next Challenge</button>
+        <div id="feedback" class="feedback" style="display:none;"></div>
+    </div>
+
+    <div class="card success">
+        <h2 style="margin-top: 0; color: #0f2d44;">Current Image Coordinates</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Point</th>
+                    <th>Current Location</th>
+                    <th>Target Location</th>
+                </tr>
+            </thead>
+            <tbody id="coordinateTable"></tbody>
+        </table>
+    </div>
+
 </div>
 
 <script>
-let dragged = null;
+const svg = document.getElementById("graph");
+const feedback = document.getElementById("feedback");
+const tableBody = document.getElementById("coordinateTable");
 
-document.querySelectorAll('.draggable').forEach(card => {
-  card.addEventListener('dragstart', () => dragged = card);
-});
+const size = 700;
+const min = -10;
+const max = 10;
+const step = size / (max - min);
+const origin = size / 2;
 
-document.querySelectorAll('.zone').forEach(zone => {
-  zone.addEventListener('dragover', e => e.preventDefault());
-  zone.addEventListener('drop', () => {
-    if (dragged) {
-      zone.appendChild(dragged);
-      dragged = null;
+let activePoint = null;
+let currentChallengeIndex = 0;
+let draggablePoints = [];
+
+const challenges = [
+    {
+        title: "Challenge 1: Translation",
+        text: "Translate triangle ABC 3 units right and 2 units up.",
+        original: { A: [1, 1], B: [4, 1], C: [2, 4] },
+        target: { A: [4, 3], B: [7, 3], C: [5, 6] }
+    },
+    {
+        title: "Challenge 2: Reflection Over the x-axis",
+        text: "Reflect triangle ABC over the x-axis.",
+        original: { A: [2, 2], B: [5, 2], C: [3, 5] },
+        target: { A: [2, -2], B: [5, -2], C: [3, -5] }
+    },
+    {
+        title: "Challenge 3: Reflection Over the y-axis",
+        text: "Reflect triangle ABC over the y-axis.",
+        original: { A: [1, -1], B: [4, -1], C: [2, -4] },
+        target: { A: [-1, -1], B: [-4, -1], C: [-2, -4] }
+    },
+    {
+        title: "Challenge 4: 180° Rotation",
+        text: "Rotate triangle ABC 180° around the origin.",
+        original: { A: [1, 2], B: [4, 2], C: [2, 5] },
+        target: { A: [-1, -2], B: [-4, -2], C: [-2, -5] }
+    },
+    {
+        title: "Challenge 5: 90° Clockwise Rotation",
+        text: "Rotate triangle ABC 90° clockwise around the origin.",
+        original: { A: [1, 2], B: [4, 2], C: [2, 5] },
+        target: { A: [2, -1], B: [2, -4], C: [5, -2] }
     }
-  });
-});
+];
 
-function checkAnswers() {
-  let total = 0;
-  let correct = 0;
-
-  document.querySelectorAll('.draggable').forEach(card => {
-    total++;
-    card.classList.remove('correct','incorrect');
-    const parentZone = card.parentElement.getAttribute('data-zone');
-    if (parentZone === card.getAttribute('data-answer')) {
-      correct++;
-      card.classList.add('correct');
-    } else {
-      card.classList.add('incorrect');
-    }
-  });
-
-  const percent = Math.round((correct / total) * 100);
-  document.getElementById('feedback').innerHTML =
-    `Score: ${correct}/${total} (${percent}%). ` +
-    (correct === total ? "Excellent! Completion Code: TRANSFORM-100" : "Review the highlighted cards and try again.");
+function toSvgX(x) {
+    return origin + x * step;
 }
+
+function toSvgY(y) {
+    return origin - y * step;
+}
+
+function toMathX(svgX) {
+    return Math.round((svgX - origin) / step);
+}
+
+function toMathY(svgY) {
+    return Math.round((origin - svgY) / step);
+}
+
+function clearSvg() {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+}
+
+function makeLine(x1, y1, x2, y2, color = "#d6e6ef", width = 1) {
+    const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    line.setAttribute("x1", x1);
+    line.setAttribute("y1", y1);
+    line.setAttribute("x2", x2);
+    line.setAttribute("y2", y2);
+    line.setAttribute("stroke", color);
+    line.setAttribute("stroke-width", width);
+    svg.appendChild(line);
+}
+
+function makeText(text, x, y, size = 12, color = "#5b6b7a") {
+    const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    label.textContent = text;
+    label.setAttribute("x", x);
+    label.setAttribute("y", y);
+    label.setAttribute("font-size", size);
+    label.setAttribute("fill", color);
+    label.setAttribute("text-anchor", "middle");
+    svg.appendChild(label);
+}
+
+function drawGrid() {
+    for (let i = min; i <= max; i++) {
+        const x = toSvgX(i);
+        const y = toSvgY(i);
+
+        makeLine(x, 0, x, size, i === 0 ? "#0f2d44" : "#d6e6ef", i === 0 ? 2 : 1);
+        makeLine(0, y, size, y, i === 0 ? "#0f2d44" : "#d6e6ef", i === 0 ? 2 : 1);
+
+        if (i !== 0) {
+            makeText(i, x, origin + 18);
+            makeText(i, origin - 18, y + 4);
+        }
+    }
+
+    makeText("x", size - 15, origin - 10, 16, "#0f2d44");
+    makeText("y", origin + 15, 18, 16, "#0f2d44");
+}
+
+function makePolygon(points, color, opacity, strokeColor) {
+    const polygon = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+    const pointString = Object.values(points)
+        .map(([x, y]) => `${toSvgX(x)},${toSvgY(y)}`)
+        .join(" ");
+    polygon.setAttribute("points", pointString);
+    polygon.setAttribute("fill", color);
+    polygon.setAttribute("fill-opacity", opacity);
+    polygon.setAttribute("stroke", strokeColor);
+    polygon.setAttribute("stroke-width", 3);
+    svg.appendChild(polygon);
+    return polygon;
+}
+
+function makeDraggablePoint(name, x, y) {
+    const group = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    group.setAttribute("class", "point");
+    group.dataset.name = name;
+    group.dataset.x = x;
+    group.dataset.y = y;
+
+    const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    circle.setAttribute("cx", toSvgX(x));
+    circle.setAttribute("cy", toSvgY(y));
+    circle.setAttribute("r", 12);
+    circle.setAttribute("fill", "#2f80a8");
+    circle.setAttribute("stroke", "#0f2d44");
+    circle.setAttribute("stroke-width", 2);
+
+    const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    label.textContent = name + "′";
+    label.setAttribute("x", toSvgX(x));
+    label.setAttribute("y", toSvgY(y) - 16);
+    label.setAttribute("font-size", 16);
+    label.setAttribute("font-weight", "bold");
+    label.setAttribute("fill", "#0f2d44");
+    label.setAttribute("text-anchor", "middle");
+
+    group.appendChild(circle);
+    group.appendChild(label);
+    svg.appendChild(group);
+
+    group.addEventListener("pointerdown", startDrag);
+    draggablePoints.push(group);
+}
+
+function updatePoint(group, x, y) {
+    group.dataset.x = x;
+    group.dataset.y = y;
+    const circle = group.querySelector("circle");
+    const label = group.querySelector("text");
+
+    circle.setAttribute("cx", toSvgX(x));
+    circle.setAttribute("cy", toSvgY(y));
+    label.setAttribute("x", toSvgX(x));
+    label.setAttribute("y", toSvgY(y) - 16);
+
+    updateImagePolygon();
+    updateCoordinateTable();
+}
+
+function updateImagePolygon() {
+    const existing = document.getElementById("imagePolygon");
+    if (existing) existing.remove();
+
+    const pts = {};
+    draggablePoints.forEach(group => {
+        pts[group.dataset.name] = [Number(group.dataset.x), Number(group.dataset.y)];
+    });
+
+    const polygon = makePolygon(pts, "#2f80a8", 0.25, "#2f80a8");
+    polygon.setAttribute("id", "imagePolygon");
+
+    const firstPoint = draggablePoints[0];
+    if (firstPoint) svg.insertBefore(polygon, firstPoint);
+}
+
+function drawOriginalLabels(points) {
+    Object.entries(points).forEach(([name, [x, y]]) => {
+        makeText(name, toSvgX(x), toSvgY(y) - 16, 16, "#111827");
+    });
+}
+
+function loadChallenge(index) {
+    clearSvg();
+    draggablePoints = [];
+    feedback.style.display = "none";
+    feedback.textContent = "";
+    feedback.className = "feedback";
+
+    const challenge = challenges[index];
+    document.getElementById("challengeTitle").textContent = challenge.title;
+    document.getElementById("challengeText").textContent = challenge.text;
+
+    drawGrid();
+    makePolygon(challenge.original, "#111827", 0.18, "#111827");
+    drawOriginalLabels(challenge.original);
+
+    Object.entries(challenge.original).forEach(([name, [x, y]]) => {
+        makeDraggablePoint(name, x, y);
+    });
+
+    updateImagePolygon();
+    updateCoordinateTable();
+}
+
+function getPointerPosition(event) {
+    const rect = svg.getBoundingClientRect();
+    const scaleX = size / rect.width;
+    const scaleY = size / rect.height;
+
+    return {
+        x: (event.clientX - rect.left) * scaleX,
+        y: (event.clientY - rect.top) * scaleY
+    };
+}
+
+function startDrag(event) {
+    activePoint = event.currentTarget;
+    activePoint.setPointerCapture(event.pointerId);
+    activePoint.addEventListener("pointermove", dragPoint);
+    activePoint.addEventListener("pointerup", stopDrag);
+}
+
+function dragPoint(event) {
+    if (!activePoint) return;
+
+    const pos = getPointerPosition(event);
+    let x = toMathX(pos.x);
+    let y = toMathY(pos.y);
+
+    x = Math.max(min, Math.min(max, x));
+    y = Math.max(min, Math.min(max, y));
+
+    updatePoint(activePoint, x, y);
+}
+
+function stopDrag(event) {
+    if (!activePoint) return;
+    activePoint.releasePointerCapture(event.pointerId);
+    activePoint.removeEventListener("pointermove", dragPoint);
+    activePoint.removeEventListener("pointerup", stopDrag);
+    activePoint = null;
+}
+
+function updateCoordinateTable() {
+    const challenge = challenges[currentChallengeIndex];
+    tableBody.innerHTML = "";
+
+    draggablePoints.forEach(group => {
+        const name = group.dataset.name;
+        const current = `(${group.dataset.x}, ${group.dataset.y})`;
+        const target = `(${challenge.target[name][0]}, ${challenge.target[name][1]})`;
+
+        const row = document.createElement("tr");
+        row.innerHTML = `
+            <td>${name}′</td>
+            <td>${current}</td>
+            <td>${target}</td>
+        `;
+        tableBody.appendChild(row);
+    });
+}
+
+function checkAnswer() {
+    const challenge = challenges[currentChallengeIndex];
+    let correct = true;
+
+    draggablePoints.forEach(group => {
+        const name = group.dataset.name;
+        const x = Number(group.dataset.x);
+        const y = Number(group.dataset.y);
+        const [tx, ty] = challenge.target[name];
+
+        if (x !== tx || y !== ty) correct = false;
+    });
+
+    feedback.style.display = "block";
+
+    if (correct) {
+        feedback.className = "feedback correct";
+        feedback.textContent = "Correct! Your image points match the transformation.";
+    } else {
+        feedback.className = "feedback incorrect";
+        feedback.textContent = "Not quite yet. Check each image point and try again.";
+    }
+}
+
+function resetChallenge() {
+    loadChallenge(currentChallengeIndex);
+}
+
+function nextChallenge() {
+    currentChallengeIndex++;
+    if (currentChallengeIndex >= challenges.length) {
+        currentChallengeIndex = 0;
+        alert("Great work! You completed the lab. Completion Code: TRANSFORM-LAB-5");
+    }
+    loadChallenge(currentChallengeIndex);
+}
+
+loadChallenge(currentChallengeIndex);
 </script>
 </body>
 </html>
