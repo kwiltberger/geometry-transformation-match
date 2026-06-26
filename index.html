@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Transformation Match Lab</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f0f7fb;color:#1f2933;margin:0;padding:20px}
+.container{max-width:1100px;margin:auto}
+.hero{background:#0f2d44;color:white;padding:24px;border-radius:12px}
+.card,.zone{background:white;border:2px solid #d6e6ef;border-radius:10px;padding:14px;margin:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:20px}
+.zone{min-height:170px;border:3px dashed #9bb6c7}
+.zone h3{color:#0f2d44;margin-top:0}
+.draggable{cursor:grab}
+.correct{border-color:#3ca65c;background:#eefaf1}
+.incorrect{border-color:#c0392b;background:#fdecea}
+button{background:#0f2d44;color:white;border:none;padding:12px 18px;border-radius:8px;cursor:pointer;margin:8px 4px}
+.feedback{font-weight:bold;margin-top:15px}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="hero">
+<h1>Transformation Match Lab</h1>
+<p>Drag each card to the correct transformation category.</p>
+</div>
+
+<h2>Cards</h2>
+<div class="cards" id="cards">
+<div class="card draggable" draggable="true" data-answer="translation">A triangle slides 4 units right and 2 units up.</div>
+<div class="card draggable" draggable="true" data-answer="translation">Point A(2, 3) moves to A′(5, 1).</div>
+<div class="card draggable" draggable="true" data-answer="reflection">A figure flips over the y-axis.</div>
+<div class="card draggable" draggable="true" data-answer="reflection">Rule: (x, y) → (-x, y)</div>
+<div class="card draggable" draggable="true" data-answer="rotation">Point A(2, 5) moves to A′(-5, 2).</div>
+<div class="card draggable" draggable="true" data-answer="rotation">Rule: (x, y) → (-x, -y)</div>
+<div class="card draggable" draggable="true" data-answer="symmetry">A square maps onto itself after a 90° rotation.</div>
+<div class="card draggable" draggable="true" data-answer="symmetry">A rectangle maps onto itself when reflected across its vertical center line.</div>
+</div>
+
+<h2>Drop Zones</h2>
+<div class="zones">
+<div class="zone" data-zone="translation"><h3>Translation</h3></div>
+<div class="zone" data-zone="reflection"><h3>Reflection</h3></div>
+<div class="zone" data-zone="rotation"><h3>Rotation</h3></div>
+<div class="zone" data-zone="symmetry"><h3>Symmetry</h3></div>
+</div>
+
+<button onclick="checkAnswers()">Check Answers</button>
+<button onclick="location.reload()">Reset</button>
+<div class="feedback" id="feedback"></div>
+</div>
+
+<script>
+let dragged = null;
+
+document.querySelectorAll('.draggable').forEach(card => {
+  card.addEventListener('dragstart', () => dragged = card);
+});
+
+document.querySelectorAll('.zone').forEach(zone => {
+  zone.addEventListener('dragover', e => e.preventDefault());
+  zone.addEventListener('drop', () => {
+    if (dragged) {
+      zone.appendChild(dragged);
+      dragged = null;
+    }
+  });
+});
+
+function checkAnswers() {
+  let total = 0;
+  let correct = 0;
+
+  document.querySelectorAll('.draggable').forEach(card => {
+    total++;
+    card.classList.remove('correct','incorrect');
+    const parentZone = card.parentElement.getAttribute('data-zone');
+    if (parentZone === card.getAttribute('data-answer')) {
+      correct++;
+      card.classList.add('correct');
+    } else {
+      card.classList.add('incorrect');
+    }
+  });
+
+  const percent = Math.round((correct / total) * 100);
+  document.getElementById('feedback').innerHTML =
+    `Score: ${correct}/${total} (${percent}%). ` +
+    (correct === total ? "Excellent! Completion Code: TRANSFORM-100" : "Review the highlighted cards and try again.");
+}
+</script>
+</body>
+</html>
